@@ -1,51 +1,12 @@
+![Systematic Strategy Lab — Investing with an information clock](assets/header.svg)
+
 # Systematic Strategy Lab
 
-**Does a momentum filter add value after publication delays, costs and a shared risk budget?**
+**Real multi-asset fund NAVs · allocation research · funded implementation**
 
-The main study compares a fixed momentum allocation with a static control on five public TSP fund NAV series. The confirmation estimates leave the incremental momentum advantage inconclusive.
+Does a momentum filter improve an allocation after publication delays, fees and a fair risk-budget comparison? I study five official TSP fund share-value series covering U.S. large-cap and smaller-company equities, international equities, bonds and a government-securities reserve. The study connects investment judgment to data lineage, temporal validation and daily account economics.
 
-**Evidence.** The main study models allocations on public historical NAVs. Additional tracks include licensed aggregate results and fully synthetic experiments, with each source identified below.
-
-[Allocation results](reports/real/REPORT.md) · [Methods](docs/METHODS.md) · [Reproduce](#reproduce-the-real-study) · [Research tracks](#research-tracks) · [Research directory](https://github.com/Mingju-Zhang-CBS/Quant)
-
-## The result worth reading
-
-In the **2020–2025 chronological confirmation window**, the fixed momentum allocation returned **30.69%**, versus **33.97%** for the static control using the same risk-budget procedure. The annualized paired daily log-return difference was **−0.42 percentage points**, with a 95% moving-block interval of **[−3.23, +2.33] percentage points** using 20-session blocks. The 63-session interval also contains zero. All nine predefined cost/delay scenarios produced a negative confirmation difference.
-
-**The evidence does not establish an incremental momentum advantage.** A useful implementation can expose an economically weak hypothesis. These are modeled allocations on real fund NAVs, not observed fund trades or independently unseen future performance.
-
-![Actual fund NAVs, modeled portfolio wealth and drawdown](reports/real/performance.png)
-
-## Reproduce the real study
-
-Use **Python 3.12**. Install the tested dependency closure in a fresh environment:
-
-```bash
-python -m venv .venv
-# Activate .venv using your shell's standard activation command.
-python -m pip install -r requirements.lock.txt
-python -m pip install --no-deps -e .
-python -m pip check
-python -m pytest
-python -m strategy_lab --real --output local-runs/real
-python examples/explain_nav_transfer.py
-```
-
-The research command reads the checked-in snapshot and needs **no network, key, paid service or GPU**. Choose a new empty output folder for each run; existing results are not silently overwritten. The [checked-in report](reports/real/REPORT.md) contains four strategies, three chronological windows plus a full-period summary, 22 yearly slices, both uncertainty intervals and all nine stress scenarios. Configuration, data, code and generated-file fingerprints accompany the output.
-
-## Research tracks
-
-| Study | Question | Evidence and entry point |
-| --- | --- | --- |
-| TSP NAV allocation | Does momentum add value under a shared risk budget? | [Public historical NAV study](reports/real/REPORT.md) |
-| ETF dual momentum | What does the cash gate add to relative momentum at a next-session close? | [Published WRDS-based historical findings](reports/dual-momentum/REPORT.md) |
-| Portfolio construction | How sensitive is allocation to noisy return and risk estimates? | [Synthetic robust-allocation experiment](reports/allocation-synthetic/REPORT.md) |
-| Regimes and breakout | Does a causal HMM gate add value beyond smoothing or volatility sizing? | [Synthetic trend](reports/regimes-synthetic/REPORT.md) and [synthetic transfer study](reports/breakout-synthetic/REPORT.md) |
-| Commodity curves | Can a funded account roll or retire risk within liquidity and delivery constraints? | [Synthetic futures accounting](reports/commodities/REPORT.md) and [joint stress](reports/commodity-joint-stress-synthetic/REPORT.md) |
-| Intraday execution | Which quotes were available after the signal and inside the capacity constraints? | [Source audit](docs/INTRADAY_EVIDENCE.md) and [synthetic execution results](reports/intraday-synthetic/REPORT.md) |
-
-<details>
-<summary>Read the extension designs, commands, and validation links</summary>
+[Research findings](reports/real/REPORT.md) · [Worked explanation](docs/WALKTHROUGH.md) · [Methods](docs/METHODS.md) · [Data rights](DATA_RIGHTS.md) · [Validation](docs/VALIDATION.md) · [Portfolio directory](https://github.com/Mingju-Zhang-CBS/Quant)
 
 ### ETF dual momentum / WRDS replication
 
@@ -188,7 +149,43 @@ The [intraday study](docs/INTRADAY_RESEARCH.md) reconstructs SPY breakout logic 
 
 [Source clocks and independent ledger checks](docs/INTRADAY_SOURCE_AUDIT.md) now connect date-effective identity, action units, declared release evidence and a separate cash opportunity-cost benchmark. [Invented known-answer examples](reports/intraday-data-fixture/REPORT.md) show why correct dividend amounts can still be unavailable at decision time. Incomplete or stopped private replays are not promoted into completed performance evidence.
 
-</details>
+## The result worth reading
+
+In the **2020–2025 chronological confirmation window**, the fixed momentum allocation returned **30.69%**, versus **33.97%** for the static control using the same risk-budget procedure. The annualized paired daily log-return difference was **−0.42 percentage points**, with a 95% moving-block interval of **[−3.23, +2.33] percentage points** using 20-session blocks. The 63-session interval also contains zero. All nine predefined cost/delay scenarios produced a negative confirmation difference.
+
+**The evidence does not establish an incremental momentum advantage.** A useful implementation can expose an economically weak hypothesis. These are modeled allocations on real fund NAVs, not observed fund trades or independently unseen future performance.
+
+![Actual fund NAVs, modeled portfolio wealth and drawdown](reports/real/performance.png)
+
+## What I built, and what it demonstrates
+
+|Capability|Concrete implementation|Why it matters|
+|---|---|---|
+|Investment research|Fixed momentum, a shared-risk-budget static control, C and G buy-and-hold|Compare the signal with both a fair process control and opportunity cost|
+|Financial data judgment|5,639 common NAV dates, source fingerprint, rights record and explicit current-vintage limitation|A downloadable file is not automatically a point-in-time total-return dataset|
+|Portfolio and risk|Long-only whole-percent targets, trailing covariance, risk scaling and a reserve sleeve|Translate a signal into a funded, constrained allocation|
+|Implementation economics|Publication lag, frozen requests, later NAV posting and two-leg friction|Separate what was known from what was later paid|
+|Statistical reasoning|Chronological windows, continuous holdings, yearly diagnostics and paired block intervals|Keep uncertainty, unfavorable periods and model-selection limits visible|
+|Research engineering|Offline packaged snapshot, accounting tests, ledgers, source-bound manifests and CI|Make every displayed result inspectable and reproducible|
+
+The independently written implementation covers the data contract, allocation/account engine, tests, experiment protocol, reporting and interpretation. Mingju Zhang selected the research direction; implementation, experiments and writing were AI-assisted, with personal review tracked separately. TSP supplies the public numerical NAV facts; upstream methods and Python libraries retain attribution. No employer code, recruiting task or licensed market-data feed is included.
+
+## Reproduce the real study
+
+Use **Python 3.12**. Install the tested dependency closure in a fresh environment:
+
+```bash
+python -m venv .venv
+# Activate .venv using your shell's standard activation command.
+python -m pip install -r requirements.lock.txt
+python -m pip install --no-deps -e .
+python -m pip check
+python -m pytest
+python -m strategy_lab --real --output local-runs/real
+python examples/explain_nav_transfer.py
+```
+
+The research command reads the checked-in snapshot and needs **no network, key, paid service or GPU**. Choose a new empty output folder for each run; existing results are not silently overwritten. The [checked-in report](reports/real/REPORT.md) contains four strategies, three chronological windows plus a full-period summary, 22 yearly slices, both uncertainty intervals and all nine stress scenarios. Configuration, data, code and generated-file fingerprints accompany the output.
 
 ## Read the information clock before the performance curve
 
@@ -219,19 +216,6 @@ For example, transferring $100,000 from G to C at 10 bp per leg leaves **$99,800
 The snapshot contains independently transcribed **public numerical facts** from the [official TSP service](https://www.tsp.gov/share-price-history/). The [rights record](DATA_RIGHTS.md) documents the factual-data/U.S.-government-work basis, attribution and exclusions; it does not invent a Creative Commons license for TSP or relicense third-party index data. Fund units are available only to eligible plan participants. Whole-percent targets and monthly transfer-count audits approximate core rules; fractional-unit rounding, exceptional processing, taxes, contributions and withdrawals are outside scope. This is not an ETF execution or complete participant-account simulator. The I Fund's benchmark changed during 2024.
 
 The [legacy synthetic study](reports/demo/REPORT.md) remains a separately labeled accounting demonstration. Its raw-price engine tests split units, ex-date dividend receivables and delayed payments; its SPY/IEF/GLD/DBC/QQQ labels are simulated roles, not actual ETF histories. Run it with `python -m strategy_lab --output local-runs/synthetic` and `python examples/explain_accounting.py`. Its older static control has a different risk procedure and is not the real study's comparison.
-
-## What I built, and what it demonstrates
-
-|Capability|Concrete implementation|Why it matters|
-|---|---|---|
-|Investment research|Fixed momentum, a shared-risk-budget static control, C and G buy-and-hold|Compare the signal with both a fair process control and opportunity cost|
-|Financial data judgment|5,639 common NAV dates, source fingerprint, rights record and explicit current-vintage limitation|A downloadable file is not automatically a point-in-time total-return dataset|
-|Portfolio and risk|Long-only whole-percent targets, trailing covariance, risk scaling and a reserve sleeve|Translate a signal into a funded, constrained allocation|
-|Implementation economics|Publication lag, frozen requests, later NAV posting and two-leg friction|Separate what was known from what was later paid|
-|Statistical reasoning|Chronological windows, continuous holdings, yearly diagnostics and paired block intervals|Keep uncertainty, unfavorable periods and model-selection limits visible|
-|Research engineering|Offline packaged snapshot, accounting tests, ledgers, source-bound manifests and CI|Make every displayed result inspectable and reproducible|
-
-The independently written implementation covers the data contract, allocation/account engine, tests, experiment protocol, reporting and interpretation. Mingju Zhang selected the research direction; implementation, experiments and writing were AI-assisted, with personal review tracked separately. TSP supplies the public numerical NAV facts; upstream methods and Python libraries retain attribution. No employer code, recruiting task or licensed market-data feed is included.
 
 ## Continue the conversation
 
